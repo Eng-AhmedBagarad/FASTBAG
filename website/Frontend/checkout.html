@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FASTBAG | الدفع</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/premium.css" />
+    <link rel="stylesheet" href="css/invoice.css" />
+  </head>
+
+  <body data-page="checkout">
+    <div class="topbar" hidden></div>
+    <header class="nav">
+      <div class="container nav__inner">
+        <button
+          class="nav__toggle"
+          type="button"
+          id="menuToggle"
+          aria-label="القائمة"
+        >
+          <span class="icon" data-icon="menu"></span>
+        </button>
+
+        <nav class="nav__links" id="navLinks" aria-label="التنقل">
+          <a class="nav__link" href="index.html">الرئيسية</a>
+          <a class="nav__link" href="shop.html">اطلب الآن</a>
+          <a class="nav__link" href="#" id="adminLink" hidden>لوحة التحكم</a>
+        </nav>
+
+        <div class="nav__right">
+          <div class="role" id="roleChip" hidden>
+            <span class="role__dot"></span>
+            <span id="roleText">ضيف</span>
+          </div>
+
+          <button class="btn btn--ghost" type="button" id="loginBtn">
+            <span class="icon" data-icon="user"></span>
+            <span class="hide-sm" id="loginBtnText">دخول</span>
+          </button>
+          <div class="btn btn--ghost" id="userChip" hidden>
+            <span class="icon" data-icon="user"></span>
+            <span class="hide-sm" id="userChipText"></span>
+          </div>
+          <button class="btn btn--ghost" type="button" id="topLogout" hidden>
+            <span class="icon" data-icon="close"></span>
+          </button>
+
+          <a
+            class="btn btn--primary cart-action"
+            href="checkout.html"
+            aria-label="السلة"
+          >
+            <span class="icon" data-icon="cart"></span>
+            <span class="badge" id="cartCount">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container">
+        <div class="section__head">
+          <h1 class="section__title">إتمام الطلب</h1>
+          <div class="section__actions">
+            <button class="btn btn--ghost" type="button" id="clearCart">
+              تفريغ السلة
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Invoice UI (Hidden by default) -->
+      <div class="container invoice-view" id="invoiceView" hidden>
+        <div class="card reveal">
+          <div class="invoice-head">
+            <div class="invoice-brand">
+              <h2 class="invoice-title">فاتورة ضريبية</h2>
+              <div class="invoice-meta">FASTBAG DELIVERY</div>
+            </div>
+            <div class="invoice-info">
+              <div>
+                <strong>رقم الطلب:</strong> <span id="invOrderId">#0000</span>
+              </div>
+              <div>
+                <strong>التاريخ:</strong> <span id="invDate">Jan 01, 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="invoice-customer">
+            <h3>بيانات العميل</h3>
+            <p id="invCustomerName">الاسم: -</p>
+            <p id="invCustomerPhone">الهاتف: -</p>
+            <p id="invCustomerAddr">العنوان: -</p>
+          </div>
+
+          <table class="invoice-table">
+            <thead>
+              <tr>
+                <th>المنتج</th>
+                <th>الكمية</th>
+                <th>السعر</th>
+                <th>المجموع</th>
+              </tr>
+            </thead>
+            <tbody id="invItems"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">الإجمالي</td>
+                <td id="invSubtotal">0</td>
+              </tr>
+              <tr>
+                <td colspan="3">رسوم التوصيل</td>
+                <td id="invDelivery">0</td>
+              </tr>
+              <tr class="total">
+                <td colspan="3">المجموع الكلي</td>
+                <td id="invTotal">0</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="invoice-actions hide-print">
+            <button class="btn btn--primary" id="printBtn">
+              طباعة الفاتورة
+            </button>
+            <a class="btn btn--ghost" href="index.html">العودة للرئيسية</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container checkout" id="checkoutMain">
+        <section class="card reveal">
+          <div class="card__head">
+            <h2 class="card__title">بيانات التوصيل</h2>
+            <div class="card__hint">أدخل بيانات صحيحة لتسهيل التوصيل</div>
+          </div>
+
+          <form class="form" id="checkoutForm">
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="fullName">الاسم الكامل</label>
+                <input class="field__input" id="fullName" required />
+              </div>
+              <div class="field">
+                <label class="field__label" for="phone">رقم الهاتف</label>
+                <input
+                  class="field__input"
+                  id="phone"
+                  inputmode="tel"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="location"
+                >العنوان / الموقع</label
+              >
+              <input
+                class="field__input"
+                id="location"
+                placeholder="مثال: عدن - المنصورة - شارع ..."
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label class="field__label">طريقة الدفع</label>
+              <div class="pay-grid" role="radiogroup" aria-label="طرق الدفع">
+                <label class="pay" for="pay-cod">
+                  <input
+                    type="radio"
+                    name="payment"
+                    id="pay-cod"
+                    value="cod"
+                    checked
+                  />
+                  <div class="pay__card">
+                    <div class="pay__title">عند الاستلام</div>
+                    <div class="pay__desc">ادفع بعد استلام الطلب</div>
+                  </div>
+                </label>
+                <label class="pay" for="pay-qatibi">
+                  <input
+                    type="radio"
+                    name="payment"
+                    id="pay-qatibi"
+                    value="qatibi"
+                  />
+                  <div class="pay__card">
+                    <div class="pay__title">القطيبي</div>
+                    <div class="pay__desc">تحويل عبر خدمة القطيبي</div>
+                  </div>
+                </label>
+                <label class="pay" for="pay-kareemi">
+                  <input
+                    type="radio"
+                    name="payment"
+                    id="pay-kareemi"
+                    value="kareemi"
+                  />
+                  <div class="pay__card">
+                    <div class="pay__title">الكريمي</div>
+                    <div class="pay__desc">تحويل عبر الكريمي</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <button class="btn btn--primary" type="submit">تأكيد الطلب</button>
+            <div
+              class="form__note"
+              id="checkoutNote"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </form>
+        </section>
+
+        <aside class="card card--sticky reveal">
+          <div class="card__head">
+            <h2 class="card__title">المنتجات</h2>
+            <div class="card__hint">مراجعة سريعة قبل التأكيد</div>
+          </div>
+
+          <div class="cart" id="checkoutItems"></div>
+
+          <div class="summary">
+            <div class="summary__row">
+              <div>الإجمالي</div>
+              <div id="totalPrice">0</div>
+            </div>
+            <div class="summary__row">
+              <div>رسوم التوصيل</div>
+              <div id="deliveryFee">0</div>
+            </div>
+            <div class="summary__row summary__row--total">
+              <div>المجموع</div>
+              <div id="grandTotal">0</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer footer--simple">
+      <div class="container footer__inner">
+        <div class="footer__copy">© <span id="year"></span> FASTBAG</div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/extensions.js"></script>
+  </body>
+</html>

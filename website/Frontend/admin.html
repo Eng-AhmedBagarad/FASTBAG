@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FASTBAG | لوحة التحكم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/invoice.css" />
+</head>
+
+<body data-page="admin">
+  <div class="dash">
+    <aside class="dash__side">
+      <a class="dash__brand" href="index.html" aria-label="FASTBAG">
+        <img class="dash__logo" src="logo/logo.png" alt="FASTBAG" />
+      </a>
+
+      <div class="dash__role" id="dashRole">دخول</div>
+
+      <nav class="dash__nav" aria-label="لوحة التحكم">
+        <button class="dash__link is-active" type="button" data-tab="overview">نظرة عامة</button>
+        <button class="dash__link" type="button" data-tab="users">المستخدمين</button>
+        <button class="dash__link" type="button" data-tab="orders">الطلبات</button>
+        <button class="dash__link" type="button" data-tab="products">إضافة منتجات</button>
+        <button class="dash__link" type="button" data-tab="admins">الأدمن والموصلين</button>
+        <button class="dash__link" type="button" data-tab="courier">لوحة الموصل</button>
+      </nav>
+
+      <div class="dash__foot">
+        <a class="btn btn--ghost btn--block" href="index.html">الرئيسية</a>
+        <button class="btn btn--primary btn--block" type="button" id="dashLogout">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <main class="dash__main">
+      <header class="dash__top">
+        <div>
+          <div class="kicker">FASTBAG</div>
+          <h1 class="dash__title">لوحة التحكم</h1>
+        </div>
+        <div class="dash__meta" id="dashMeta">—</div>
+      </header>
+
+      <section class="tab is-active" id="tab-overview">
+        <div class="cards">
+          <div class="mini-card reveal">
+            <div class="mini-card__label">طلبات اليوم</div>
+            <div class="mini-card__value" id="statOrders">42</div>
+          </div>
+          <div class="mini-card reveal">
+            <div class="mini-card__label">مستخدمين</div>
+            <div class="mini-card__value" id="statUsers">0</div>
+          </div>
+          <div class="mini-card reveal">
+            <div class="mini-card__label">منتجات</div>
+            <div class="mini-card__value" id="statProducts">0</div>
+          </div>
+          <div class="mini-card reveal">
+            <div class="mini-card__label">موصلين</div>
+            <div class="mini-card__value" id="statCouriers">0</div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card__head">
+            <h2 class="card__title">آخر الطلبات</h2>
+            <div class="card__hint">واجهة UI فقط—سيتم ربطها بالباك اند لاحقًا</div>
+          </div>
+          <div class="table" id="overviewTable">
+            <div class="tr th">
+              <div>رقم</div>
+              <div>العميل</div>
+              <div>الحالة</div>
+              <div>الإجمالي</div>
+              <div>الوقت</div>
+            </div>
+
+
+
+
+          </div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-users">
+        <div class="card reveal">
+          <div class="card__head">
+            <h2 class="card__title">المستخدمين</h2>
+            <div class="card__hint">بحث وتصفية</div>
+          </div>
+          <div class="form__row">
+            <input class="field__input" id="userSearch" placeholder="ابحث بالاسم أو الرقم" />
+            <select class="field__input" id="userFilter">
+              <option value="all">الكل</option>
+              <option value="active">نشط</option>
+              <option value="blocked">محظور</option>
+            </select>
+          </div>
+          <div class="table" id="usersTable"></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-orders">
+        <div class="card reveal">
+          <div class="card__head">
+            <h2 class="card__title">الطلبات</h2>
+            <div class="card__hint">إدارة حالة الطلب وتخصيص موصل</div>
+          </div>
+          <div class="table" id="ordersTable"></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-products">
+        <div class="card reveal">
+          <div class="card__head">
+            <h2 class="card__title">إضافة منتج</h2>
+            <div class="card__hint">واجهة UI—سيتم الإرسال للباك اند لاحقًا</div>
+          </div>
+          <form class="form" id="productForm">
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="pName">اسم المنتج</label>
+                <input class="field__input" id="pName" required />
+              </div>
+              <div class="field">
+                <label class="field__label" for="pMarket">السوبر ماركت</label>
+                <select class="field__input" id="pMarket" required></select>
+              </div>
+            </div>
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="pCategory">التصنيف</label>
+                <select class="field__input" id="pCategory" required></select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="pImageFile">صورة المنتج</label>
+                <input class="field__input" id="pImageFile" type="file" accept="image/*" />
+                <input type="hidden" id="pImageUrl" />
+              </div>
+            </div>
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="pPrice">السعر</label>
+                <input class="field__input" id="pPrice" inputmode="numeric" required />
+              </div>
+              <div class="field">
+                <label class="field__label" for="pStock">المخزون</label>
+                <input class="field__input" id="pStock" inputmode="numeric" required />
+              </div>
+            </div>
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="pDeliveryMin">مدة التوصيل (دقيقة)</label>
+                <input class="field__input" id="pDeliveryMin" inputmode="numeric" value="35" required />
+              </div>
+              <div class="field">
+                <label class="field__label" for="pIsDeal">عرض</label>
+                <select class="field__input" id="pIsDeal" required>
+                  <option value="false">لا</option>
+                  <option value="true">نعم</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn--primary" type="submit">حفظ</button>
+            <div class="form__note" id="productNote" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="card reveal">
+          <div class="card__head">
+            <h2 class="card__title">المنتجات</h2>
+            <div class="card__hint">القائمة الحالية من قاعدة البيانات</div>
+          </div>
+          <div class="table" id="productsTable"></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-admins">
+        <div class="grid grid--2">
+          <div class="card reveal">
+            <div class="card__head">
+              <h2 class="card__title">إضافة أدمن فرعي</h2>
+              <div class="card__hint">متاح للأدمن الرئيسي فقط</div>
+            </div>
+            <form class="form" id="subadminForm">
+              <div class="field">
+                <label class="field__label" for="saName">الاسم</label>
+                <input class="field__input" id="saName" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="saPhone">الهاتف</label>
+                <input class="field__input" id="saPhone" inputmode="tel" />
+              </div>
+              <button class="btn btn--primary" type="submit">إضافة</button>
+              <div class="form__note" id="subadminNote" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="card reveal">
+            <div class="card__head">
+              <h2 class="card__title">إضافة موصل</h2>
+              <div class="card__hint">لإسناد الطلبات</div>
+            </div>
+            <form class="form" id="courierForm">
+              <div class="field">
+                <label class="field__label" for="coName">الاسم</label>
+                <input class="field__input" id="coName" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="coPhone">الهاتف</label>
+                <input class="field__input" id="coPhone" inputmode="tel" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="coPassword">كلمة المرور</label>
+                <input class="field__input" id="coPassword" type="password" placeholder="اتركه فارغًا لتوليد تلقائي" />
+              </div>
+              <button class="btn btn--primary" type="submit">إضافة</button>
+              <div class="form__note" id="courierNote" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card__head">
+            <h2 class="card__title">قائمة الصلاحيات</h2>
+            <div class="card__hint">عرض سريع للأدوار</div>
+          </div>
+          <div class="table" id="rolesTable"></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-courier">
+        <div class="card reveal">
+          <div class="card__head">
+            <h2 class="card__title">لوحة الموصل</h2>
+            <div class="card__hint">تظهر فقط عند تسجيل الدخول كموصل</div>
+          </div>
+          <div class="table" id="courierOrdersTable"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Invoice Overlay -->
+    <div class="invoice-overlay" id="invoiceOverlay" hidden>
+      <div class="invoice-modal">
+        <button class="icon-btn invoice-close" id="invoiceClose" aria-label="إغلاق">
+          <span class="icon" data-icon="close"></span>
+        </button>
+
+        <div class="invoice-view" id="invoiceView" style="display:block;">
+          <div class="card">
+            <div class="invoice-head">
+              <div class="invoice-brand">
+                <h2 class="invoice-title">فاتورة طلب</h2>
+                <div class="invoice-meta">FASTBAG DELIVERY</div>
+              </div>
+              <div class="invoice-info">
+                <div><strong>رقم الطلب:</strong> <span id="invOrderId">#0000</span></div>
+                <div><strong>التاريخ:</strong> <span id="invDate">-</span></div>
+              </div>
+            </div>
+
+            <div class="invoice-customer">
+              <h3>بيانات العميل</h3>
+              <p id="invCustomerName">الاسم: -</p>
+              <p id="invCustomerPhone">الهاتف: -</p>
+              <p id="invCustomerAddr">العنوان: -</p>
+            </div>
+
+            <table class="invoice-table">
+              <tbody id="invItems"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3">الإجمالي</td>
+                  <td id="invSubtotal">0</td>
+                </tr>
+                <tr>
+                  <td colspan="3">رسوم التوصيل</td>
+                  <td id="invDelivery">0</td>
+                </tr>
+                <tr class="total">
+                  <td colspan="3">المجموع الكلي</td>
+                  <td id="invTotal">0</td>
+                </tr>
+              </tfoot>
+            </table>
+
+            <div class="invoice-actions hide-print">
+              <button class="btn btn--primary" id="printBtn">طباعة</button>
+              <button class="btn btn--ghost" id="invoiceCloseBtn">إغلاق</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

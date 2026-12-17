@@ -1,0 +1,21 @@
+﻿# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials/
+
+# Dependencies
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Generated files
+coverage/
+.nyc_output/
+.DS_Store
+Thumbs.db

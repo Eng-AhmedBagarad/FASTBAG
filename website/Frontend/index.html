@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FASTBAG | توصيل السوبر ماركت في عدن</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/premium.css" />
+
+    <style>
+      .cart-action {
+        position: relative;
+      }
+
+      .cart-action #cartCount {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1;
+        z-index: 2;
+      }
+    </style>
+  </head>
+
+  <body data-page="home">
+    <header class="nav-fastbag">
+      <a href="index.html" class="nav-fastbag__logo">
+        <img src="logo/logo.png" alt="FASTBAG" />
+      </a>
+
+      <div class="nav-fastbag__location">
+        <span class="nav-fastbag__loc-icon icon" data-icon="pin"></span>
+        <div class="nav-fastbag__loc-text">
+          <span class="nav-fastbag__loc-label">التوصيل إلى</span>
+          <span class="nav-fastbag__loc-val"> عدن</span>
+        </div>
+      </div>
+
+      <div class="nav-fastbag__search">
+        <form class="nav-fastbag__search-form" action="shop.html">
+          <input
+            class="nav-fastbag__input"
+            type="search"
+            name="q"
+            placeholder="ابحث عن منتج أو سوبر ماركت..."
+            aria-label="بحث"
+          />
+          <button class="nav-fastbag__submit" type="submit">
+            <span class="icon" data-icon="search"></span>
+          </button>
+        </form>
+      </div>
+
+      <div class="nav-fastbag__actions">
+        <div class="nav-fastbag__action-btn" id="loginBtn">
+          <span class="icon nav-fastbag__action-icon" data-icon="user"></span>
+          <span>تسجيل الدخول</span>
+        </div>
+
+        <div class="nav-fastbag__action-btn" id="userChip" hidden>
+          <span class="icon nav-fastbag__action-icon" data-icon="user"></span>
+          <span id="userChipText">الحساب</span>
+        </div>
+
+        <a
+          href="admin.html"
+          class="nav-fastbag__action-btn"
+          id="adminLink"
+          hidden
+        >
+          <span class="icon nav-fastbag__action-icon" data-icon="menu"></span>
+          <span>لوحة التحكم</span>
+        </a>
+
+        <a href="checkout.html" class="nav-fastbag__action-btn cart-action">
+          <span class="icon nav-fastbag__action-icon" data-icon="cart"></span>
+          <span>السلة</span>
+          <span class="badge" id="cartCount">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero-new">
+        <div class="hero-new__bg">
+          <img src="img/hero-bg.jpg" alt="سوبر ماركت" loading="eager" />
+          <div class="hero-overlay"></div>
+        </div>
+
+        <div class="container hero-new__content reveal">
+          <span class="hero-new__badge">توصيل سريع في عدن</span>
+          <h1 class="hero-new__title">
+            مقاضيك توصل <br />
+            لباب بيتك
+          </h1>
+
+          <p class="hero-new__desc">
+            أكبر منصة توصيل سوبر ماركت في عدن. اطلب من متاجرك المفضلة بسهولة
+            وسرعة، واحنا نوصل لك الطلب بنفس الأسعار.
+          </p>
+
+          <div class="hero-new__actions">
+            <a class="btn btn--primary btn--lg" href="shop.html">
+              <span class="icon" data-icon="cart"></span>
+              <span>ابدأ التسوق الآن</span>
+            </a>
+
+            <a class="btn btn--ghost btn--lg glass" href="#about">
+              <span>كيف يعمل؟</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>+50</strong>
+              <span>سوبرماركت</span>
+            </div>
+            <div class="stat">
+              <strong>30</strong>
+              <span>دقيقة توصيل</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>ضمان جودة</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">من نحن</h2>
+            <div class="section__hint">منصة FastBAG للتوصيل في عدن</div>
+          </div>
+
+          <div class="about-content reveal">
+            <div class="about__text">
+              <p class="about__desc">
+                FastBAG هي منصة يمنية متخصصة في توصيل المنتجات من السوبرماركتات
+                في مدينة عدن. نسعى لتوفير تجربة تسوق سلسة ومريحة للعملاء من خلال
+                ربطهم بأفضل المتاجر وتوصيل الطلبات بسرعة وكفاءة.
+              </p>
+
+              <p class="about__desc">
+                نؤمن بأهمية الوقت والجودة، لذلك نعمل مع أشهر السوبرماركتات في
+                عدن لضمان توفر جميع المنتجات التي تحتاجونها بأسعار تنافسية وجودة
+                عالية.
+              </p>
+
+              <div class="about__features">
+                <div class="feature">
+                  <span class="icon" data-icon="clock"></span>
+                  <span>توصيل سريع</span>
+                </div>
+
+                <div class="feature">
+                  <span class="icon" data-icon="cart"></span>
+                  <span>منتجات متنوعة</span>
+                </div>
+
+                <div class="feature">
+                  <span class="icon" data-icon="heart"></span>
+                  <span>خدمة موثوقة</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about__image">
+              <div class="about__img-wrapper">
+                <img
+                  src="img/about_us.png"
+                  alt="FastBAG Delivery"
+                  class="about__img"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">كيف تعمل FASTBAG</h2>
+            <div class="section__hint">3 خطوات بسيطة</div>
+          </div>
+
+          <div class="grid grid--4 reveal">
+            <div class="product">
+              <div class="product__head">
+                <div>
+                  <h3 class="product__name">1) اختر السوبر</h3>
+                  <div class="product__meta">سوبرماركتات عدن في مكان واحد</div>
+                </div>
+              </div>
+              <div class="product__badges">
+                <span class="tag tag--market">عدن</span>
+              </div>
+            </div>
+
+            <div class="product">
+              <div class="product__head">
+                <div>
+                  <h3 class="product__name">2) اختر المنتجات</h3>
+                  <div class="product__meta">أقسام واضحة + صور + عروض</div>
+                </div>
+              </div>
+              <div class="product__badges">
+                <span class="tag tag--deal">عروض</span>
+              </div>
+            </div>
+
+            <div class="product">
+              <div class="product__head">
+                <div>
+                  <h3 class="product__name">3) ادفع واستلم</h3>
+                  <div class="product__meta">
+                    عند الاستلام أو تحويل (لاحقًا)
+                  </div>
+                </div>
+              </div>
+              <div class="product__badges">
+                <span class="tag tag--fast">سريع</span>
+              </div>
+            </div>
+
+            <div class="product">
+              <div class="product__head">
+                <div>
+                  <h3 class="product__name">التحكم والإدارة</h3>
+                  <div class="product__meta">
+                    إدارة الطلبات والمنتجات (قريبًا)
+                  </div>
+                </div>
+              </div>
+              <div class="product__badges">
+                <span class="tag tag--admin">لوحة تحكم</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">تواصل معنا</h2>
+            <div class="section__hint">نحن هنا لمساعدتك</div>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact__map">
+              <img src="img/map_placeholder.png" alt="Coverage Map" />
+            </div>
+
+            <div class="contact-content reveal">
+              <div class="contact__info">
+                <div class="contact__item">
+                  <div class="contact__icon">
+                    <span class="icon" data-icon="phone"></span>
+                  </div>
+                  <div class="contact__details">
+                    <h4>الهاتف</h4>
+                    <p>+967 775634857</p>
+                  </div>
+                </div>
+
+                <div class="contact__item">
+                  <div class="contact__icon">
+                    <span class="icon" data-icon="mail"></span>
+                  </div>
+                  <div class="contact__details">
+                    <h4>البريد الإلكتروني</h4>
+                    <p>salehawad@gmail.com</p>
+                  </div>
+                </div>
+
+                <div class="contact__item">
+                  <div class="contact__icon">
+                    <span class="icon" data-icon="pin"></span>
+                  </div>
+                  <div class="contact__details">
+                    <h4>الموقع</h4>
+                    <p>عدن - الشيخ عثمان -الممدارة</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact__social">
+                <h3>تابعنا على</h3>
+
+                <div class="social-links">
+                  <a
+                    href="https://facebook.com/fastbag"
+                    target="_blank"
+                    class="social-link social-facebook"
+                  >
+                    <span class="icon" data-icon="facebook"></span>
+                    <span>فيسبوك</span>
+                  </a>
+
+                  <a
+                    href="https://instagram.com/fastbag"
+                    target="_blank"
+                    class="social-link social-instagram"
+                  >
+                    <span class="icon" data-icon="instagram"></span>
+                    <span>انستغرام</span>
+                  </a>
+
+                  <a
+                    href="https://wa.me/775634857"
+                    target="_blank"
+                    class="social-link social-whatsapp"
+                  >
+                    <span class="icon" data-icon="whatsapp"></span>
+                    <span>واتساب</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <img class="footer__logo" src="logo/logo.png" alt="FASTBAG" />
+          <div>
+            <div class="footer__title">FASTBAG</div>
+            <div class="footer__desc">منصة تسوق وتوصيل سوبر ماركت في عدن</div>
+          </div>
+        </div>
+
+        <div class="footer__links">
+          <a href="shop.html">اطلب الآن</a>
+        </div>
+
+        <div class="footer__copy">
+          © <span id="year"></span> FASTBAG. جميع الحقوق محفوظة
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal" id="loginModal" aria-hidden="true">
+      <div class="modal__backdrop" data-close="true"></div>
+
+      <div
+        class="modal__card"
+        role="dialog"
+        aria-modal="true"
+        aria-label="تسجيل الدخول"
+      >
+        <div class="modal__head">
+          <div class="modal__title">تسجيل الدخول</div>
+
+          <button
+            class="icon-btn"
+            type="button"
+            data-close="true"
+            aria-label="إغلاق"
+          >
+            <span class="icon" data-icon="close"></span>
+          </button>
+        </div>
+
+        <div class="modal__body">
+          <div class="auth-tabs" role="tablist" aria-label="حساب FASTBAG">
+            <button
+              class="auth-tab is-active"
+              type="button"
+              id="tabLogin"
+              role="tab"
+              aria-selected="true"
+            >
+              تسجيل الدخول
+            </button>
+
+            <button
+              class="auth-tab"
+              type="button"
+              id="tabSignup"
+              role="tab"
+              aria-selected="false"
+            >
+              إنشاء حساب
+            </button>
+          </div>
+
+          <div
+            class="auth-split"
+            id="authLogin"
+            role="tabpanel"
+            aria-label="تسجيل الدخول"
+          >
+            <div class="field">
+              <label class="field__label" for="loginPhone">رقم الهاتف</label>
+              <input
+                class="field__input"
+                id="loginPhone"
+                inputmode="tel"
+                maxlength="9"
+                placeholder="مثال: 7XX XXX XXX"
+              />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="loginPassword">كلمة السر</label>
+              <input
+                class="field__input"
+                id="loginPassword"
+                type="password"
+                placeholder="********"
+              />
+            </div>
+
+            <button class="btn btn--primary" type="button" id="loginSubmit">
+              دخول
+            </button>
+          </div>
+
+          <div
+            class="auth-split"
+            id="authSignup"
+            role="tabpanel"
+            aria-label="إنشاء حساب"
+            hidden
+          >
+            <div class="field">
+              <label class="field__label" for="signupName">الاسم</label>
+              <input class="field__input" id="signupName" placeholder=" " />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="signupPhone">رقم الهاتف</label>
+              <input
+                class="field__input"
+                id="signupPhone"
+                inputmode="tel"
+                maxlength="9"
+                placeholder="  "
+              />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="signupLocation">الموقع</label>
+              <select class="field__input" id="signupLocation">
+                <option value="" disabled selected>اختر المديرية</option>
+                <option value="المنصورة">المنصورة</option>
+                <option value="خور مكسر">خور مكسر</option>
+                <option value="كريتر (صيرة)">كريتر (صيرة)</option>
+                <option value="الشيخ عثمان">الشيخ عثمان</option>
+                <option value="المعلا">المعلا</option>
+                <option value="دار سعد">دار سعد</option>
+                <option value="البريقة">البريقة</option>
+                <option value="التواهي">التواهي</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="signupPassword">كلمة السر</label>
+              <input
+                class="field__input"
+                id="signupPassword"
+                type="password"
+                placeholder="********"
+              />
+            </div>
+
+            <button class="btn btn--primary" type="button" id="signupSubmit">
+              إنشاء حساب
+            </button>
+          </div>
+
+          <button class="btn btn--ghost" type="button" id="logoutBtn" hidden>
+            تسجيل الخروج
+          </button>
+          <div
+            class="form__note"
+            id="loginNote"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/extensions.js"></script>
+  </body>
+</html>

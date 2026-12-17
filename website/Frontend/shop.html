@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FASTBAG | اطلب الآن</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/premium.css" />
+  </head>
+
+  <body data-page="shop">
+    <div class="topbar" hidden></div>
+
+    <header class="nav-fastbag">
+      <a href="index.html" class="nav-fastbag__logo">
+        <img src="logo/logo.png" alt="FASTBAG" />
+      </a>
+
+      <div class="nav-fastbag__location">
+        <span class="nav-fastbag__loc-icon icon" data-icon="pin"></span>
+        <div class="nav-fastbag__loc-text">
+          <span class="nav-fastbag__loc-label">التوصيل إلى</span>
+          <span class="nav-fastbag__loc-val"> عدن</span>
+        </div>
+      </div>
+
+      <div class="nav-fastbag__search">
+        <form class="nav-fastbag__search-form" action="shop.html">
+          <input
+            class="nav-fastbag__input"
+            type="search"
+            name="q"
+            placeholder="ابحث عن منتج أو سوبر ماركت..."
+            aria-label="بحث"
+          />
+          <button class="nav-fastbag__submit" type="submit">
+            <span class="icon" data-icon="search"></span>
+          </button>
+        </form>
+      </div>
+
+      <div class="nav-fastbag__actions">
+        <div class="nav-fastbag__action-btn" id="loginBtn">
+          <span class="icon nav-fastbag__action-icon" data-icon="user"></span>
+          <span>تسجيل الدخول</span>
+        </div>
+
+        <div class="nav-fastbag__action-btn" id="userChip" hidden>
+          <span class="icon nav-fastbag__action-icon" data-icon="user"></span>
+          <span id="userChipText">الحساب</span>
+        </div>
+
+        <a
+          href="admin.html"
+          class="nav-fastbag__action-btn"
+          id="adminLink"
+          hidden
+        >
+          <span class="icon nav-fastbag__action-icon" data-icon="menu"></span>
+          <span>لوحة التحكم</span>
+        </a>
+
+        <a href="checkout.html" class="nav-fastbag__action-btn cart-action">
+          <span class="icon nav-fastbag__action-icon" data-icon="cart"></span>
+          <span>السلة</span>
+          <span class="badge" id="cartCount">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero-new" style="min-height: 50vh">
+        <div class="hero-new__bg">
+          <img src="img/shop_hero.png" alt="تسوق الآن" />
+          <div class="hero-overlay"></div>
+        </div>
+
+        <div class="container hero-new__content reveal">
+          <span class="hero-new__badge">تشكيلة واسعة</span>
+          <h1 class="hero-new__title">تسوق مقاضيك</h1>
+          <div class="hero-new__desc">
+            كل ما تحتاجه من خضروات، فواكه، ومنتجات غذائية طازجة تصلك إلى باب
+            بيتك.
+          </div>
+
+          <div class="hero-new__actions">
+            <a class="btn btn--primary btn--lg" href="#categoryRows"
+              >تصفح المتاجر</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="categories">
+        <div class="container">
+          <div
+            class="bz-cats reveal"
+            id="categoryChips"
+            aria-label="الأقسام"
+          ></div>
+        </div>
+      </section>
+
+      <section class="section" id="deals">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">أفضل العروض</h2>
+
+            <div class="section__actions">
+              <button class="btn btn--ghost" type="button" data-filter="all">
+                الكل
+              </button>
+              <button class="btn btn--ghost" type="button" data-filter="deal">
+                عروض
+              </button>
+              <button class="btn btn--ghost" type="button" data-filter="fast">
+                الأسرع توصيلًا
+              </button>
+            </div>
+          </div>
+
+          <div class="bz-row reveal" aria-label="سلايدر العروض">
+            <button
+              class="bz-arrow"
+              type="button"
+              data-scroll-target="dealsGrid"
+              data-dir="-1"
+              aria-label="السابق"
+            >
+              ‹
+            </button>
+            <div class="bz-scroller" id="dealsGrid"></div>
+            <button
+              class="bz-arrow"
+              type="button"
+              data-scroll-target="dealsGrid"
+              data-dir="1"
+              aria-label="التالي"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-fastbag bg-white">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">تسوق حسب الفئة</h2>
+          </div>
+
+          <div class="cats-fastbag" id="fastbagCategories">
+            <!-- Categories will be rendered here by main.js -->
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="markets">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">تصفح حسب القسم</h2>
+            <div class="section__hint">كل ما تحتاجه لبيتك</div>
+          </div>
+
+          <div class="market-rows" id="categoryRows"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <img class="footer__logo" src="logo/logo.png" alt="FASTBAG" />
+          <div>
+            <div class="footer__title">FASTBAG</div>
+            <div class="footer__desc">تسوق من سوبرماركتات عدن بسهولة</div>
+          </div>
+        </div>
+
+        <div class="footer__links">
+          <a href="index.html">الرئيسية</a>
+          <a href="shop.html">اطلب الآن</a>
+        </div>
+
+        <div class="footer__copy">
+          © <span id="year"></span> FASTBAG. جميع الحقوق محفوظة
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal" id="loginModal" aria-hidden="true">
+      <div class="modal__backdrop" data-close="true"></div>
+
+      <div
+        class="modal__card"
+        role="dialog"
+        aria-modal="true"
+        aria-label="تسجيل الدخول"
+      >
+        <div class="modal__head">
+          <div class="modal__title">الحساب</div>
+
+          <button
+            class="icon-btn"
+            type="button"
+            data-close="true"
+            aria-label="إغلاق"
+          >
+            <span class="icon" data-icon="close"></span>
+          </button>
+        </div>
+
+        <div class="modal__body">
+          <div class="auth-tabs" role="tablist" aria-label="حساب FASTBAG">
+            <button
+              class="auth-tab is-active"
+              type="button"
+              id="tabLogin"
+              role="tab"
+              aria-selected="true"
+            >
+              تسجيل الدخول
+            </button>
+
+            <button
+              class="auth-tab"
+              type="button"
+              id="tabSignup"
+              role="tab"
+              aria-selected="false"
+            >
+              إنشاء حساب
+            </button>
+          </div>
+
+          <div
+            class="auth-split"
+            id="authLogin"
+            role="tabpanel"
+            aria-label="تسجيل الدخول"
+          >
+            <div class="field">
+              <label class="field__label" for="loginPhone">رقم الهاتف</label>
+              <input
+                class="field__input"
+                id="loginPhone"
+                inputmode="tel"
+                maxlength="9"
+                placeholder="مثال: 7XX XXX XXX"
+              />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="loginPassword">كلمة السر</label>
+              <input
+                class="field__input"
+                id="loginPassword"
+                type="password"
+                placeholder="********"
+              />
+            </div>
+
+            <button class="btn btn--primary" type="button" id="loginSubmit">
+              دخول
+            </button>
+          </div>
+
+          <div
+            class="auth-split"
+            id="authSignup"
+            role="tabpanel"
+            aria-label="إنشاء حساب"
+            hidden
+          >
+            <div class="field">
+              <label class="field__label" for="signupName">الاسم</label>
+              <input
+                class="field__input"
+                id="signupName"
+                placeholder="مثال: أحمد"
+              />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="signupPhone">رقم الهاتف</label>
+              <input
+                class="field__input"
+                id="signupPhone"
+                inputmode="tel"
+                placeholder="مثال: 7XX XXX XXX"
+              />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="signupLocation">الموقع</label>
+              <select class="field__input" id="signupLocation">
+                <option value="" disabled selected>اختر المديرية</option>
+                <option value="المنصورة">المنصورة</option>
+                <option value="خور مكسر">خور مكسر</option>
+                <option value="كريتر (صيرة)">كريتر (صيرة)</option>
+                <option value="الشيخ عثمان">الشيخ عثمان</option>
+                <option value="المعلا">المعلا</option>
+                <option value="دار سعد">دار سعد</option>
+                <option value="البريقة">البريقة</option>
+                <option value="التواهي">التواهي</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="signupPassword">كلمة السر</label>
+              <input
+                class="field__input"
+                id="signupPassword"
+                type="password"
+                placeholder="********"
+              />
+            </div>
+
+            <button class="btn btn--primary" type="button" id="signupSubmit">
+              إنشاء حساب
+            </button>
+          </div>
+
+          <button class="btn btn--ghost" type="button" id="logoutBtn" hidden>
+            تسجيل الخروج
+          </button>
+          <div
+            class="form__note"
+            id="loginNote"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/extensions.js"></script>
+  </body>
+</html>
