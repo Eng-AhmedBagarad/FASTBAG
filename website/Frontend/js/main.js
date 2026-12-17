@@ -104,24 +104,6 @@
     return getAllProducts().find((x) => String(x.id || x._id) === String(id));
   }
 
-  function ensurePrimaryAdmin() {
-    const adminPhone = normalizePhone("775634857");
-    const admin = {
-      name: "صالح عوض مسعود",
-      phone: adminPhone,
-      location: "عدن",
-      password: "saleh737486802",
-      role: "admin",
-      createdAt: 0,
-    };
-
-    const accounts = getAccounts();
-    const idx = accounts.findIndex((a) => normalizePhone(a.phone) === adminPhone);
-    if (idx === -1) accounts.push(admin);
-    else accounts[idx] = { ...accounts[idx], ...admin };
-    saveAccounts(accounts);
-  }
-
   const supermarkets = [
     { id: "geant", name: "جيان هايبر ماركت", area: "خور مكسر - عدن مول", badge: "هايبر" },
     { id: "hyper-sbc", name: "هايبر أس بي سي", area: "المنصورة", badge: "هايبر" },
@@ -829,7 +811,7 @@
           date: new Date().toLocaleDateString("en-GB"),
           customerName: $("#fullName")?.value || state.user.name,
           customerPhone: $("#phone")?.value || state.user.phone,
-          address: $("#location")?.value || "",
+          address: $("#location")?.value?.trim() || "",
           items: [...state.cart],
           subtotal: cartTotal(),
           delivery: 500,
@@ -847,7 +829,8 @@
 
           const res = await apiPost("/orders", {
             items: itemsPayload,
-            paymentMethod: payment
+            paymentMethod: payment,
+            deliveryAddress: invoiceDetails.address
           });
 
           if (res && res.item && res.item._id) {
@@ -1479,11 +1462,13 @@
       subadminForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const name = $("#saName")?.value;
-        const phone = $("#saPhone")?.value;
-        if (!name || !phone) return (subadminNote.textContent = "يرجى ملء البيانات");
+        const phone = $("#saPhone")?.value?.trim();
+        const password = $("#saPassword")?.value || "";
+        if (!name || !phone || !password) return (subadminNote.textContent = "يرجى إدخال جميع البيانات وكلمة المرور");
+        if (!/[A-Za-z\u0600-\u06FF]/.test(password) || !/\d/.test(password)) return (subadminNote.textContent = "يجب أن تحتوي كلمة المرور على أحرف وأرقام");
 
         subadminNote.textContent = "...";
-        apiPost("/users", { name, phone, role: "subadmin", password: "password123" })
+        apiPost("/users", { name, phone, role: "subadmin", password })
           .then(() => {
             subadminNote.textContent = "تمت إضافة الأدمن الفرعي بنجاح";
             subadminForm.reset();
@@ -1501,9 +1486,10 @@
         e.preventDefault();
         const name = $("#coName")?.value;
         const phone = $("#coPhone")?.value;
-        const password = $("#coPassword")?.value || "password123";
+        const password = $("#coPassword")?.value || "";
 
-        if (!name || !phone) return (courierNote.textContent = "يرجى ملء البيانات");
+        if (!name || !phone || !password) return (courierNote.textContent = "يرجى إدخال جميع البيانات وكلمة المرور");
+        if (!/[A-Za-z\u0600-\u06FF]/.test(password) || !/\d/.test(password)) return (courierNote.textContent = "يجب أن تحتوي كلمة المرور على أحرف وأرقام");
 
         courierNote.textContent = "...";
         apiPost("/users", { name, phone, role: "courier", password: password })

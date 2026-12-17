@@ -52,9 +52,13 @@ router.post("/", requireAuth, requireRole(["admin"]), async (req, res, next) => 
         const name = String(req.body.name || "").trim();
         const phone = String(req.body.phone || "").replace(/\D/g, "");
         const role = String(req.body.role || "user");
-        const password = String(req.body.password || "123456"); // Default password for manual creation
+        const password = String(req.body.password || "");
 
         if (!name || !phone) return res.status(400).json({ error: "Name and phone required" });
+        if (!password) return res.status(400).json({ error: "Password is required" });
+        if (!/[A-Za-z\u0600-\u06FF]/.test(password) || !/\d/.test(password)) {
+            return res.status(400).json({ error: "Password must include letters and numbers" });
+        }
         if (phone.length < 9) return res.status(400).json({ error: "Invalid phone" });
 
         // Enforce role

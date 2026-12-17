@@ -195,6 +195,10 @@
                 <label class="field__label" for="saPhone">الهاتف</label>
                 <input class="field__input" id="saPhone" inputmode="tel" />
               </div>
+              <div class="field">
+                <label class="field__label" for="saPassword">كلمة المرور</label>
+                <input class="field__input" id="saPassword" type="password" required autocomplete="new-password" />
+              </div>
               <button class="btn btn--primary" type="submit">إضافة</button>
               <div class="form__note" id="subadminNote" role="status" aria-live="polite"></div>
             </form>
@@ -216,7 +220,7 @@
               </div>
               <div class="field">
                 <label class="field__label" for="coPassword">كلمة المرور</label>
-                <input class="field__input" id="coPassword" type="password" placeholder="اتركه فارغًا لتوليد تلقائي" />
+                <input class="field__input" id="coPassword" type="password" required autocomplete="new-password" />
               </div>
               <button class="btn btn--primary" type="submit">إضافة</button>
               <div class="form__note" id="courierNote" role="status" aria-live="polite"></div>

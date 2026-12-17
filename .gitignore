@@ -1,6 +1,7 @@
-﻿# Environment and secrets
+# Environment and secrets
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 secrets/
@@ -19,3 +20,6 @@ coverage/
 .nyc_output/
 .DS_Store
 Thumbs.db
+
+# Local backup files
+*.backup-*

@@ -8,19 +8,11 @@ async function seedPrimaryAdmin() {
 
   if (!name || !phone || !password) return;
 
-  const passwordHash = await bcrypt.hash(String(password), 10);
-
   const existing = await User.findOne({ phone });
-  if (!existing) {
-    await User.create({ name, phone, location: "عدن", role: "admin", passwordHash });
-    return;
-  }
+  if (existing) return;
 
-  existing.name = name;
-  existing.role = "admin";
-  existing.passwordHash = passwordHash;
-  if (!existing.location) existing.location = "عدن";
-  await existing.save();
+  const passwordHash = await bcrypt.hash(String(password), 10);
+  await User.create({ name, phone, location: "عدن", role: "admin", passwordHash });
 }
 
 module.exports = { seedPrimaryAdmin };
